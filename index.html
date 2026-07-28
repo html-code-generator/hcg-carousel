@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carousel Library Demo - Live JavaScript Slider Examples</title>
+<meta name="description" content="Live JavaScript carousel demo. Try autoplay, touch swipe, multiple visible slides, slidesToScroll, loop, arrows, dots, and keyboard navigation. Dependency-free.">
+<link rel="stylesheet" href="hcg-carousel.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #fff;
+    color: #1f2430;
+    margin: 0;
+    padding: 48px 24px 64px;
+    min-height: 100vh;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  h1 {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    font-size: .95rem;
+    color: #4b5563;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+
+  .subtitle code {
+    background: #f3f4f6;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: .82rem;
+    color: #4338ca;
+  }
+
+  .demo-section { margin-bottom: 32px; scroll-margin-top: 20px; }
+
+  .demo-section > h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+  }
+
+  .demo-desc {
+    font-size: .86rem;
+    color: #6b7280;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .panel {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 20px;
+  }
+
+  .panel-label {
+    display: block;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin-bottom: 14px;
+  }
+
+  .demo-code {
+    margin-top: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #f9fafb;
+    overflow: hidden;
+  }
+
+  .demo-code summary {
+    padding: 10px 14px;
+    font-size: .82rem;
+    font-weight: 600;
+    color: #4338ca;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+  }
+
+  .demo-code summary::-webkit-details-marker { display: none; }
+
+  .demo-code summary::before {
+    content: '▸ ';
+    display: inline-block;
+    transition: transform .15s;
+  }
+
+  .demo-code[open] summary::before { transform: rotate(90deg); }
+
+  .demo-code pre {
+    margin: 0;
+    padding: 0 14px 14px;
+    overflow-x: auto;
+  }
+
+  .demo-code code {
+    display: block;
+    font-family: "Fira Code", "Cascadia Code", ui-monospace, monospace;
+    font-size: .76rem;
+    line-height: 1.65;
+    color: #374151;
+    white-space: pre;
+  }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  .demo-status {
+    font-size: .82rem;
+    color: #4b5563;
+    margin: 0 0 10px;
+  }
+
+  .demo-btn {
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: .82rem;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+  }
+
+  .demo-btn:hover { background: #f9fafb; }
+
+  .version-note {
+    font-size: .82rem;
+    color: #6b7280;
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1>hcg-carousel Demo</h1>
+  <p class="subtitle">
+  Lightweight vanilla JavaScript carousel with touch swipe, autoplay, arrows, dots, and keyboard support.
+  Version <code id="version"></code> - zero dependencies.
+  </p>
+
+  <section class="demo-section" id="demo-basic">
+    <h2>1. Basic carousel</h2>
+    <p class="demo-desc">Default options: loop, arrows, dots, and swipe enabled.</p>
+    <div class="panel">
+      <span class="panel-label">Try it</span>
+      <div id="carousel-basic" class="hcg-carousel">
+        <div class="hcg-carousel-viewport">
+          <div class="hcg-carousel-track">
+            <div class="demo-slide demo-slide--1">Slide 1</div>
+            <div class="demo-slide demo-slide--2">Slide 2</div>
+            <div class="demo-slide demo-slide--3">Slide 3</div>
+          </div>
+        </div>
+      </div>
+      <details class="demo-code">
+        <summary>Show code</summary>
+        <pre><code>&lt;div id="carousel-basic" class="hcg-carousel"&gt;
+  &lt;div class="hcg-carousel-viewport"&gt;
+    &lt;div class="hcg-carousel-track"&gt;
+      &lt;div&gt;Slide 1&lt;/div&gt;
+      &lt;div&gt;Slide 2&lt;/div&gt;
+      &lt;div&gt;Slide 3&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+HcgCarousel('#carousel-basic');</code></pre>
+      </details>
+    </div>
+  </section>
+
+  <section class="demo-section" id="demo-autoplay">
+    <h2>2. Autoplay</h2>
+    <p class="demo-desc">Autoplay every 2.5 seconds. Pauses on hover.</p>
+    <div class="panel">
+      <span class="panel-label">Try it</span>
+      <div id="carousel-autoplay" class="hcg-carousel">
+        <div class="hcg-carousel-viewport">
+          <div class="hcg-carousel-track">
+            <div class="demo-slide demo-slide--2">Autoplay A</div>
+            <div class="demo-slide demo-slide--3">Autoplay B</div>
+            <div class="demo-slide demo-slide--4">Autoplay C</div>
+          </div>
+        </div>
+      </div>
+      <details class="demo-code">
+        <summary>Show code</summary>
+        <pre><code>&lt;div id="carousel-autoplay" class="hcg-carousel"&gt;
+  &lt;div class="hcg-carousel-viewport"&gt;
+    &lt;div class="hcg-carousel-track"&gt;
+      &lt;div&gt;Autoplay A&lt;/div&gt;
+      &lt;div&gt;Autoplay B&lt;/div&gt;
+      &lt;div&gt;Autoplay C&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+const carousel = HcgCarousel('#carousel-autoplay', {
+  autoplay: 2500,
+  pauseOnHover: true,
+});</code></pre>
+      </details>
+    </div>
+  </section>
+
+  <section class="demo-section" id="demo-multi">
+    <h2>3. Multiple slides visible</h2>
+    <p class="demo-desc">Show three cards at once with a 16px gap.</p>
+    <div class="panel">
+      <span class="panel-label">Try it</span>
+      <div id="carousel-multi" class="hcg-carousel">
+        <div class="hcg-carousel-viewport">
+          <div class="hcg-carousel-track">
+            <div class="demo-slide demo-slide--short"><div class="demo-card"><h3>Plan</h3><p>Starter tier for small teams.</p></div></div>
+            <div class="demo-slide demo-slide--short"><div class="demo-card"><h3>Grow</h3><p>More seats and analytics.</p></div></div>
+            <div class="demo-slide demo-slide--short"><div class="demo-card"><h3>Scale</h3><p>Priority support and SSO.</p></div></div>
+            <div class="demo-slide demo-slide--short"><div class="demo-card"><h3>Enterprise</h3><p>Custom contracts and SLAs.</p></div></div>
+            <div class="demo-slide demo-slide--short"><div class="demo-card"><h3>Custom</h3><p>Talk to sales for a quote.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <details class="demo-code">
+        <summary>Show code</summary>
+        <pre><code>&lt;div id="carousel-multi" class="hcg-carousel"&gt;
+  &lt;div class="hcg-carousel-viewport"&gt;
+    &lt;div class="hcg-carousel-track"&gt;
+      &lt;div&gt;&lt;div class="demo-card"&gt;&lt;h3&gt;Plan&lt;/h3&gt;&lt;p&gt;Starter tier.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div class="demo-card"&gt;&lt;h3&gt;Grow&lt;/h3&gt;&lt;p&gt;More seats.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div class="demo-card"&gt;&lt;h3&gt;Scale&lt;/h3&gt;&lt;p&gt;Priority support.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div class="demo-card"&gt;&lt;h3&gt;Enterprise&lt;/h3&gt;&lt;p&gt;Custom SLAs.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div class="demo-card"&gt;&lt;h3&gt;Custom&lt;/h3&gt;&lt;p&gt;Talk to sales.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+HcgCarousel('#carousel-multi', {
+  slidesToShow: 3,
+  gap: 16,
+  loop: false,
+});</code></pre>
+      </details>
+    </div>
+  </section>
+
+  <section class="demo-section" id="demo-no-loop">
+    <h2>4. No loop</h2>
+    <p class="demo-desc">Arrows disable at the first and last slide.</p>
+    <div class="panel">
+      <span class="panel-label">Try it</span>
+      <div id="carousel-linear" class="hcg-carousel">
+        <div class="hcg-carousel-viewport">
+          <div class="hcg-carousel-track">
+            <div class="demo-slide demo-slide--4">First</div>
+            <div class="demo-slide demo-slide--5">Middle</div>
+            <div class="demo-slide demo-slide--1">Last</div>
+          </div>
+        </div>
+      </div>
+      <details class="demo-code">
+        <summary>Show code</summary>
+        <pre><code>&lt;div id="carousel-linear" class="hcg-carousel"&gt;
+  &lt;div class="hcg-carousel-viewport"&gt;
+    &lt;div class="hcg-carousel-track"&gt;
+      &lt;div&gt;First&lt;/div&gt;
+      &lt;div&gt;Middle&lt;/div&gt;
+      &lt;div&gt;Last&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+HcgCarousel('#carousel-linear', { loop: false });</code></pre>
+      </details>
+    </div>
+  </section>
+
+  <section class="demo-section" id="demo-api">
+    <h2>5. API controls</h2>
+    <p class="demo-desc">Call <code>goTo()</code>, <code>play()</code>, and <code>pause()</code> on the instance.</p>
+    <div class="panel">
+      <span class="panel-label">Try it</span>
+      <p class="demo-status" id="api-status">Current slide: 1</p>
+      <div id="carousel-api" class="hcg-carousel">
+        <div class="hcg-carousel-viewport">
+          <div class="hcg-carousel-track">
+            <div class="demo-slide demo-slide--1">API 1</div>
+            <div class="demo-slide demo-slide--2">API 2</div>
+            <div class="demo-slide demo-slide--3">API 3</div>
+            <div class="demo-slide demo-slide--4">API 4</div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="demo-btn" id="api-goto-0">Go to 1</button>
+        <button type="button" class="demo-btn" id="api-goto-2">Go to 3</button>
+        <button type="button" class="demo-btn" id="api-play">Play</button>
+        <button type="button" class="demo-btn" id="api-pause">Pause</button>
+      </div>
+      <details class="demo-code">
+        <summary>Show code</summary>
+        <pre><code>&lt;p id="api-status"&gt;Current slide: 1&lt;/p&gt;
+&lt;div id="carousel-api" class="hcg-carousel"&gt;
+  &lt;div class="hcg-carousel-viewport"&gt;
+    &lt;div class="hcg-carousel-track"&gt;
+      &lt;div&gt;API 1&lt;/div&gt;
+      &lt;div&gt;API 2&lt;/div&gt;
+      &lt;div&gt;API 3&lt;/div&gt;
+      &lt;div&gt;API 4&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;button type="button" id="api-goto-0"&gt;Go to 1&lt;/button&gt;
+&lt;button type="button" id="api-goto-2"&gt;Go to 3&lt;/button&gt;
+&lt;button type="button" id="api-play"&gt;Play&lt;/button&gt;
+&lt;button type="button" id="api-pause"&gt;Pause&lt;/button&gt;
+
+const apiStatus = document.getElementById('api-status');
+const carousel = HcgCarousel('#carousel-api', {
+  autoplay: 3000,
+  onChange: ({ index }) =&gt; {
+    apiStatus.textContent = `Current slide: ${index + 1}`;
+  },
+});
+
+document.getElementById('api-goto-0').addEventListener('click', () =&gt; carousel.goTo(0));
+document.getElementById('api-goto-2').addEventListener('click', () =&gt; carousel.goTo(2));
+document.getElementById('api-play').addEventListener('click', () =&gt; carousel.play());
+document.getElementById('api-pause').addEventListener('click', () =&gt; carousel.pause());</code></pre>
+      </details>
+    </div>
+  </section>
+
+  <section class="demo-section" id="demo-scroll">
+    <h2>6. Slides to scroll</h2>
+    <p class="demo-desc">Advance three slides at a time with <code>slidesToScroll</code> when showing multiple cards.</p>
+    <div class="panel">
+      <span class="panel-label">Try it</span>
+      <div id="carousel-scroll" class="hcg-carousel">
+        <div class="hcg-carousel-viewport">
+          <div class="hcg-carousel-track">
+            <div class="demo-slide demo-slide--short"><div class="demo-card"><h3>One</h3><p>First card.</p></div></div>
+            <div class="demo-slide demo-slide--short"><div class="demo-card"><h3>Two</h3><p>Second card.</p></div></div>
+            <div class="demo-slide demo-slide--short"><div class="demo-card"><h3>Three</h3><p>Third card.</p></div></div>
+            <div class="demo-slide demo-slide--short"><div class="demo-card"><h3>Four</h3><p>Fourth card.</p></div></div>
+            <div class="demo-slide demo-slide--short"><div class="demo-card"><h3>Five</h3><p>Fifth card.</p></div></div>
+            <div class="demo-slide demo-slide--short"><div class="demo-card"><h3>Six</h3><p>Sixth card.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <details class="demo-code">
+        <summary>Show code</summary>
+        <pre><code>&lt;div id="carousel-scroll" class="hcg-carousel"&gt;
+  &lt;div class="hcg-carousel-viewport"&gt;
+    &lt;div class="hcg-carousel-track"&gt;
+      &lt;div&gt;&lt;div class="demo-card"&gt;&lt;h3&gt;One&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div class="demo-card"&gt;&lt;h3&gt;Two&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div class="demo-card"&gt;&lt;h3&gt;Three&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div class="demo-card"&gt;&lt;h3&gt;Four&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div class="demo-card"&gt;&lt;h3&gt;Five&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div&gt;&lt;div class="demo-card"&gt;&lt;h3&gt;Six&lt;/h3&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+HcgCarousel('#carousel-scroll', {
+  slidesToShow: 3,
+  slidesToScroll: 3,
+  gap: 16,
+  loop: false,
+});</code></pre>
+      </details>
+    </div>
+  </section>
+
+  <p class="version-note">hcg-carousel - MIT License - HTML Code Generator</p>
+</div>
+
+<script src="hcg-carousel.js"></script>
+<script>
+  document.getElementById('version').textContent = HcgCarousel.version;
+
+  HcgCarousel('#carousel-basic');
+
+  HcgCarousel('#carousel-autoplay', { autoplay: 2500 });
+
+  HcgCarousel('#carousel-multi', {
+    slidesToShow: 3,
+    gap: 16,
+    loop: false,
+  });
+
+  HcgCarousel('#carousel-linear', { loop: false });
+
+  HcgCarousel('#carousel-scroll', {
+    slidesToShow: 3,
+    slidesToScroll: 3,
+    gap: 16,
+    loop: false,
+  });
+
+  const apiStatus = document.getElementById('api-status');
+  const apiCarousel = HcgCarousel('#carousel-api', {
+    autoplay: 3000,
+    onChange: ({ index }) => {
+      apiStatus.textContent = `Current slide: ${index + 1}`;
+    },
+  });
+
+  document.getElementById('api-goto-0').addEventListener('click', () => apiCarousel.goTo(0));
+  document.getElementById('api-goto-2').addEventListener('click', () => apiCarousel.goTo(2));
+  document.getElementById('api-play').addEventListener('click', () => apiCarousel.play());
+  document.getElementById('api-pause').addEventListener('click', () => apiCarousel.pause());
+</script>
+</body>
+</html>

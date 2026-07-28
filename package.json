@@ -1,0 +1,35 @@
+{
+  "name": "hcg-carousel",
+  "version": "1.0.0",
+  "description": "Lightweight dependency-free vanilla JavaScript carousel slider. Touch swipe, autoplay, loop, arrows, dots, multiple visible slides, and keyboard navigation.",
+  "main": "hcg-carousel.js",
+  "style": "hcg-carousel.css",
+  "files": [
+    "hcg-carousel.js",
+    "hcg-carousel.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "carousel",
+    "slider",
+    "slideshow",
+    "swiper",
+    "touch",
+    "autoplay",
+    "vanilla-js",
+    "javascript",
+    "no-dependencies",
+    "ui-component"
+  ],
+  "homepage": "https://www.html-code-generator.com/javascript/carousel-library",
+  "bugs": {
+    "url": "https://github.com/html-code-generator/hcg-carousel/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/html-code-generator/hcg-carousel.git"
+  },
+  "license": "MIT",
+  "author": "HTML Code Generator (https://www.html-code-generator.com/)"
+}

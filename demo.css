@@ -1,0 +1,44 @@
+/* Demo-only styles for hcg-carousel index.html */
+
+.demo-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.demo-slide--1 { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+.demo-slide--2 { background: linear-gradient(135deg, #0ea5e9, #06b6d4); }
+.demo-slide--3 { background: linear-gradient(135deg, #10b981, #14b8a6); }
+.demo-slide--4 { background: linear-gradient(135deg, #f59e0b, #f97316); }
+.demo-slide--5 { background: linear-gradient(135deg, #ef4444, #ec4899); }
+
+.demo-slide--short {
+  min-height: 120px;
+  font-size: 1rem;
+}
+
+.demo-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 140px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.demo-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.demo-card p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
